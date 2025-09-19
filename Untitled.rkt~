@@ -1,0 +1,25 @@
+#lang racket
+
+(define fact-old
+  (lambda (n)
+    (if (zero? n)
+        1
+        (if (< n 0)
+            #f
+            (* n (fact(- n 1)))))))
+
+
+(define (fact n)
+    (cond
+      [(zero? n) 1]
+      [(< n 0) #f]
+      [else (* n (fact(- n 1)))]
+     ))
+
+(define (member? x lst)
+  (cond
+    [(null? lst) #f]
+    [(equal? x (car lst)) #t]
+    [else (member? x (cdr lst))]
+    ))
+
